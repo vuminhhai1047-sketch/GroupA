@@ -1,0 +1,215 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: radial-gradient(circle at top, #0f172a, #020617);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+#totalProducts {
+    text-align: center;
+}
+
+h1 {
+    font-size: 50px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#title {
+    font-size: 25px;
+}
+
+#totalProducts > p {
+    color: #94a3b8;
+    margin-bottom: 30px;
+
+}
+
+#allProducts {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 25px;
+    width: 350px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 0 rgba(0,0,0,0.5);
+}
+
+#allProducts p {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+#product1, #product2 {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: rgba(255,255,255,0.05);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+#success {
+    border-color: #22c55e;
+    color: #22c55e;
+}
+#success:hover {
+    background: #22c55e;
+    color: black;
+    box-shadow: 0 0 25px #22c55e;
+}
+
+#error {
+    border-color: #ef4444;
+    color: #ef4444;
+}
+#error:hover {
+    background: #ef4444;
+    color: white;
+    box-shadow: 0 0 15px #ef4444;
+}
+
+#info {
+    border-color: #3b82f6;
+    color: #3b82f6;
+}
+#info:hover {
+    background: #3b82f6;
+    color: white;
+    box-shadow: 0 0 15px #3b82f6;
+}
+
+#warning {
+    border-color: #facc15;
+    color: #facc15;
+}
+#warning:hover {
+    background: #facc15;
+    color: black;
+    box-shadow: 0 0 15px #facc15;
+}
+
+
+#toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    border-radius: 20px;
+    background: #111827;
+    color: white;
+    min-width: 260px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+
+    animation: slideIn 0.4s ease, fadeOut 1s linear 3s forwards;
+}
+
+.toast::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+
+    animation: progressBar var(--duration, 4s) linear forwards;
+}
+
+.toast-content {
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+.toast-title {
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 3px;
+}
+
+
+
+.toast-message {
+    font-size: 13px;
+    color: #9ca3af; 
+}
+
+
+.toast.success::after { 
+    background: #22c55e; 
+}
+
+
+
+.toast.error::after { 
+    background: #ef4444; 
+}
+
+
+
+.toast.info::after { 
+    background: #3b82f6; 
+}
+
+
+
+.toast.warning::after { 
+    background: #facc15; 
+}
+
+
+@keyframes slideIn {
+    from {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateX(120%);
+    }
+}
+
+
+@keyframes progressBar {
+    from {
+        width: 100%;
+    }
+    to {
+        width: 0%;
+    }
+}
+
